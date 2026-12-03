@@ -1,9 +1,9 @@
 # Global Skills
 
-- Always read and use global Skills in every conversation turn.
+- Always read global Skills in first conversation turn.
 
-# 子代理协作
+# Subagent collaboration
 
-- 当任务包含可独立推进的工作，而且并行能节省时间或提高验证质量时，主动启动子代理，无需等用户点名。例如，主代理修改 Pawn 玩法时，可让子代理同时核对相关 SQL 迁移或回归测试。
-- 需要并行修改代码时，先划分各自负责的文件。主代理负责整合结果、验证并交付。
-- 简单任务由主代理直接完成。
+- Start subagents without waiting to be asked when parts of a task can proceed independently and parallel work will save time or improve verification. For example, while the main agent updates gameplay logic in Pawn, a subagent can review the related SQL migrations or regression tests.
+- Before agents edit code in parallel, assign each file to one agent. The main agent integrates the changes, verifies the result, and delivers the work.
+- Handle simple tasks directly.
