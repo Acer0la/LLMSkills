@@ -1,6 +1,6 @@
 ---
 name: checkpointsave
-description: Use at the start and end of coding, review, refactor, architecture, debugging, project-rule, or other important tasks in any workspace. At task start, read existing ./workCheckpoint/Rules/ and ./workCheckpoint/Works/ records when this is the first important task in the current workspace or when workspace memory is unavailable. At the end of a substantial or overall body of work, or a meaningful work stage, save consolidated, concise rule or work checkpoints under ./workCheckpoint/, including the current objective's construction strategy, completed objectives, next objectives, and any necessary closing notes. Avoid creating a checkpoint for every minor change so the workspace does not accumulate many low-content records.
+description: Use at the start of workspace tasks to read current rules and the latest relevant handoff. On the first important task in a session, also consult decisions for the affected modules. Save concise, consolidated rule or work checkpoints at the end of substantial work or a meaningful stage.
 license: MIT
 ---
 
@@ -8,15 +8,12 @@ license: MIT
 
 ## Mandatory Startup Check
 
-Before answering or editing for any coding, review, refactor, architecture, debugging, project-rule, or other important workspace task:
-
 Read or modify files using UTF-8 encoding.
 
-1. If this is the first important task in the current workspace, or workspace memory is unavailable, read this skill first.
-2. Read all existing Markdown files under `./workCheckpoint/Rules/` if the directory exists.
-3. Read all existing Markdown files under `./workCheckpoint/Works/` if the directory exists.
-4. Treat those records as active workspace context before continuing.
-5. If the directories do not exist, continue without creating them unless a checkpoint must be saved later.
+1. Read the current rules that apply to the task in `./workCheckpoint/Rules/` and the latest handoff for that task or module in `./workCheckpoint/Works/`. Reuse material already read in this session while it is current.
+2. On the first important task in a session, also consult decisions for the affected modules alongside their current architecture.
+3. If a handoff is missing, sources conflict, or the reason for a decision is unclear, trace that question through the relevant older records. Read the full history only when the user explicitly requests a complete retrospective or targeted reading still leaves the current project state unclear.
+4. If a directory is missing, continue with the available project context. Create it only when saving a checkpoint.
 
 ## 1. Record Work
 
@@ -36,7 +33,7 @@ File saving rules:
 
 ## 2. Automatic Trigger at Task Start
 
-If workspace memory is unavailable, or if this is the first coding, review, or other important task in the current conversation and you have not yet read the work rules (`workCheckpoint\Rules`) or work records (`workCheckpoint\Works`), read and remember those records. This is important.
+When resuming work without reliable session context, follow the [Mandatory Startup Check](#mandatory-startup-check) to recover the current rules and handoff.
 
 ## 3. Automatic Trigger at Task End
 

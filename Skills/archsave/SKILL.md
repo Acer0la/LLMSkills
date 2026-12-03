@@ -1,6 +1,6 @@
 ---
 name: archsave
-description: Use when the user asks Codex to organize, document, read, or save a project's work architecture, especially when project information is provided and the user explicitly mentions "Organize the Work Architecture" or the Chinese phrase "整理工作架构". Also use when the user asks to briefly summarize today's work, including the Chinese phrase "简述今天工作", based on the current day's work records. At task start, read existing workArchitecture/ records when workspace work memory is unavailable or before the first code task, review, or other important task in a session if those records have not been read. When saving architecture documentation, include the project's overall construction strategy, major objective steps, smaller objective workflows, and relevant follow-up work ideas for future interruption, continuation, or handoff.
+description: Use at the start of workspace tasks to read the current architecture overview and, for the first important task in a session, the affected modules' architecture and decisions. Also use to read, organize, document, or save project architecture ("Organize the Work Architecture" or "整理工作架构"), and to summarize today's work ("简述今天工作").
 license: MIT
 ---
 
@@ -8,14 +8,12 @@ license: MIT
 
 ## Mandatory Startup Check
 
-Before answering or editing for any coding, review, architecture, debugging, project-rule, or other important workspace task:
-
 Read or modify files using UTF-8 encoding.
 
-1. If this is the first code task, review, or other important task in the current workspace/session, or workspace work memory is unavailable, read this skill first.
-2. Read all existing Markdown files under `./workArchitecture/` if the directory exists.
-3. Treat those architecture records as active workspace context before continuing.
-4. If the directory does not exist, continue without creating it unless a work architecture document must be saved later.
+1. Start a workspace task with the current architecture overview in `./workArchitecture/`, if available. Reuse material already read in this session while it is current.
+2. On the first important task in a session, also read the architecture and decision records for the modules the task affects.
+3. If a handoff is missing, sources conflict, or the reason for a decision is unclear, trace that question through the relevant older records. Read the full history only when the user explicitly requests a complete retrospective or targeted reading still leaves the current project state unclear.
+4. If the directory is missing, continue with the available project context. Create it only when saving architecture documentation.
 
 ## 1. Architecture Documentation Workflow
 
